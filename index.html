@@ -3,47 +3,34 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Luyện Gõ Phím Tiếng Việt Có Dấu (Offline)</title>
+    <title>Luyện Gõ Phím Tiếng Việt Có Dấu (Chạy Nội Bộ)</title>
     <style>
-        /* Biến màu sắc và giao diện chuyên nghiệp */
+        /* Biến màu sắc và font chữ chủ đạo - Tông xanh dương đậm & trắng xám công sở */
         :root {
             --bg-body: #f4f6f9;
             --bg-card: #ffffff;
-            --text-main: #1e293b;
-            --text-muted: #64748b;
-            --primary: #1d4ed8;
-            --primary-hover: #1e40af;
+            --bg-subtle: #f8fafc;
+            --primary: #1e3a8a;
+            --primary-hover: #172554;
             --primary-light: #eff6ff;
-            --border-color: #e2e8f0;
+            --accent: #2563eb;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --border-color: #cbd5e1;
+            --border-light: #e2e8f0;
             --success: #15803d;
             --success-bg: #dcfce7;
             --error: #b91c1c;
             --error-bg: #fee2e2;
+            --warning: #b45309;
+            --warning-bg: #fef3c7;
             --current-word-bg: #dbeafe;
             --current-word-border: #3b82f6;
-            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
-            --radius: 10px;
-            --typing-font: "Times New Roman", Times, Georgia, serif;
-            --typing-size: 24px;
-        }
-
-        /* Hỗ trợ giao diện tối (Dark Mode) nhẹ nhàng */
-        body.dark-mode {
-            --bg-body: #0f172a;
-            --bg-card: #1e293b;
-            --text-main: #f1f5f9;
-            --text-muted: #94a3b8;
-            --primary: #3b82f6;
-            --primary-hover: #2563eb;
-            --primary-light: #1e3a8a33;
-            --border-color: #334155;
-            --success: #4ade80;
-            --success-bg: #14532d66;
-            --error: #f87171;
-            --error-bg: #7f1d1d66;
-            --current-word-bg: #1e3a8a;
-            --current-word-border: #60a5fa;
-            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+            --typing-font: "Times New Roman", Times, serif;
+            --typing-size: 22px;
+            --ui-font: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+            --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
         }
 
         * {
@@ -53,125 +40,87 @@
         }
 
         body {
-            font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+            font-family: var(--ui-font);
             background-color: var(--bg-body);
             color: var(--text-main);
-            line-height: 1.6;
+            line-height: 1.5;
             min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            transition: background-color 0.25s, color 0.25s;
+            padding-bottom: 48px;
         }
 
-        /* Header */
-        header {
-            background-color: var(--bg-card);
-            border-bottom: 1px solid var(--border-color);
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-            position: sticky;
-            top: 0;
-            z-index: 50;
+        /* Thanh tiêu đề trên cùng */
+        .app-header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+            color: #ffffff;
+            padding: 18px 24px;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 24px;
         }
 
-        .header-container {
+        .header-inner {
             max-width: 1120px;
             margin: 0 auto;
-            padding: 14px 20px;
             display: flex;
             flex-wrap: wrap;
-            justify-content: space-between;
             align-items: center;
+            justify-content: space-between;
             gap: 12px;
         }
 
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .brand-icon {
-            width: 36px;
-            height: 36px;
-            background: var(--primary);
-            color: white;
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            font-size: 18px;
-            font-family: "Times New Roman", serif;
-        }
-
-        .brand h1 {
-            font-size: 1.2rem;
+        .brand-title {
+            font-size: 1.35rem;
             font-weight: 700;
-            color: var(--text-main);
+            letter-spacing: 0.2px;
         }
 
-        .brand p {
-            font-size: 0.78rem;
-            color: var(--text-muted);
+        .brand-subtitle {
+            font-size: 0.88rem;
+            color: #dbeafe;
+            margin-top: 2px;
         }
 
-        /* Navigation Tabs */
         .nav-tabs {
             display: flex;
-            gap: 8px;
             flex-wrap: wrap;
-            align-items: center;
+            gap: 8px;
         }
 
-        .tab-btn {
-            background: transparent;
-            border: 1px solid transparent;
-            color: var(--text-muted);
-            padding: 8px 14px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-weight: 600;
-            font-size: 0.9rem;
-            transition: all 0.2s;
-        }
-
-        .tab-btn:hover {
-            background: var(--primary-light);
-            color: var(--primary);
-        }
-
-        .tab-btn.active {
-            background: var(--primary);
+        .nav-tab-btn {
+            background: rgba(255, 255, 255, 0.14);
             color: #ffffff;
-        }
-
-        .theme-toggle {
-            background: var(--bg-body);
-            border: 1px solid var(--border-color);
-            color: var(--text-main);
-            padding: 7px 12px;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            padding: 8px 16px;
             border-radius: 8px;
-            cursor: pointer;
-            font-size: 0.85rem;
+            font-size: 0.9rem;
             font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
         }
 
-        /* Main Container */
-        main {
+        .nav-tab-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .nav-tab-btn.active {
+            background: #ffffff;
+            color: var(--primary);
+            border-color: #ffffff;
+        }
+
+        /* Khung chứa chính */
+        .container {
             max-width: 1120px;
-            width: 100%;
-            margin: 24px auto;
-            padding: 0 20px;
-            flex: 1;
+            margin: 0 auto;
+            padding: 0 16px;
         }
 
-        .tab-content {
+        .tab-panel {
             display: none;
-            animation: fadeIn 0.25s ease;
         }
 
-        .tab-content.active {
+        .tab-panel.active {
             display: block;
+            animation: fadeIn 0.2s ease;
         }
 
         @keyframes fadeIn {
@@ -179,28 +128,29 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Card Layout */
         .card {
             background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius);
-            box-shadow: var(--shadow);
-            padding: 20px;
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            padding: 20px 24px;
+            box-shadow: var(--shadow-sm);
             margin-bottom: 20px;
         }
 
-        /* Control Bar */
-        .controls-grid {
+        /* Thanh công cụ cấu hình */
+        .toolbar {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-            gap: 14px;
-            align-items: end;
+            gap: 12px;
+            margin-bottom: 18px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border-light);
         }
 
         .control-group {
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 5px;
         }
 
         .control-group label {
@@ -208,88 +158,45 @@
             font-weight: 600;
             color: var(--text-muted);
             text-transform: uppercase;
-            letter-spacing: 0.03em;
+            letter-spacing: 0.3px;
         }
 
-        select, input[type="number"] {
+        .control-group select {
             width: 100%;
-            padding: 9px 12px;
+            padding: 8px 10px;
             border: 1px solid var(--border-color);
             border-radius: 8px;
-            background: var(--bg-body);
+            background: #ffffff;
             color: var(--text-main);
             font-size: 0.92rem;
+            font-family: var(--ui-font);
             outline: none;
             transition: border-color 0.2s;
         }
 
-        select:focus, input[type="number"]:focus, textarea:focus {
-            border-color: var(--primary);
+        .control-group select:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
         }
 
-        /* Buttons */
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            padding: 9px 16px;
-            border-radius: 8px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            cursor: pointer;
-            border: 1px solid transparent;
-            transition: all 0.2s;
-        }
-
-        .btn-primary {
-            background: var(--primary);
-            color: white;
-        }
-
-        .btn-primary:hover {
-            background: var(--primary-hover);
-        }
-
-        .btn-secondary {
-            background: var(--bg-body);
-            color: var(--text-main);
-            border-color: var(--border-color);
-        }
-
-        .btn-secondary:hover {
-            background: var(--border-color);
-        }
-
-        .btn-danger {
-            background: var(--error-bg);
-            color: var(--error);
-            border-color: var(--error);
-        }
-
-        .btn-danger:hover {
-            background: var(--error);
-            color: white;
-        }
-
-        /* Stats Bar */
-        .stats-grid {
+        /* Thanh thống kê thời gian thực */
+        .stats-bar {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-            gap: 12px;
-            margin-bottom: 18px;
+            gap: 10px;
+            margin-bottom: 16px;
         }
 
         .stat-box {
-            background: var(--bg-body);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: 12px 14px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-light);
+            border-radius: 10px;
+            padding: 10px 12px;
             text-align: center;
         }
 
         .stat-value {
-            font-size: 1.55rem;
+            font-size: 1.45rem;
             font-weight: 700;
             color: var(--primary);
             line-height: 1.2;
@@ -301,57 +208,67 @@
         .stat-label {
             font-size: 0.78rem;
             color: var(--text-muted);
-            margin-top: 4px;
             font-weight: 600;
+            margin-top: 2px;
         }
 
-        /* Progress Bar */
-        .progress-wrapper {
+        /* Thanh tiến độ */
+        .progress-track {
             width: 100%;
             height: 8px;
-            background: var(--border-color);
-            border-radius: 99px;
+            background: var(--border-light);
+            border-radius: 999px;
             overflow: hidden;
             margin-bottom: 16px;
         }
 
-        .progress-bar {
+        .progress-fill {
             height: 100%;
             width: 0%;
-            background: var(--primary);
+            background: linear-gradient(90deg, #1e3a8a, #3b82f6);
             transition: width 0.2s ease;
         }
 
-        /* Text Display Area */
-        .text-meta {
+        /* Thông tin bài luyện */
+        .article-meta {
             display: flex;
+            flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
-            flex-wrap: wrap;
             gap: 8px;
             margin-bottom: 10px;
-            font-size: 0.88rem;
+            font-size: 0.9rem;
             color: var(--text-muted);
         }
 
-        .text-badge {
-            background: var(--primary-light);
+        .article-title {
+            font-weight: 700;
             color: var(--primary);
-            padding: 3px 10px;
-            border-radius: 99px;
-            font-weight: 600;
-            font-size: 0.8rem;
         }
 
+        .badge {
+            display: inline-block;
+            background: var(--primary-light);
+            color: var(--primary);
+            border: 1px solid #bfdbfe;
+            padding: 2px 10px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+
+        /* Khung hiển thị văn bản mẫu - ĐÃ TỐI ƯU KHÓA CUỘN NỘI BỘ */
         .typing-display {
+            position: relative;
             font-family: var(--typing-font);
             font-size: var(--typing-size);
             line-height: 1.85;
-            background: var(--bg-body);
+            background: #fcfdff;
             border: 1px solid var(--border-color);
             border-radius: 10px;
-            padding: 20px 24px;
-            max-height: 290px;
+            padding: 20px 24px 36px 24px;
+            min-height: 190px;
+            max-height: 280px;
             overflow-y: auto;
             user-select: none;
             margin-bottom: 16px;
@@ -359,23 +276,39 @@
             scroll-behavior: smooth;
         }
 
+        .typing-display::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .typing-display::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 8px;
+        }
+
+        .typing-display::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 8px;
+        }
+
         .word {
             display: inline-block;
-            padding: 0 3px;
-            margin-right: 4px;
-            border-radius: 5px;
-            border-bottom: 2px solid transparent;
-            transition: background-color 0.1s;
+            padding: 1px 5px;
+            margin: 2px 2px;
+            border-radius: 6px;
+            border: 1px solid transparent;
+            transition: background-color 0.12s ease, color 0.12s ease;
         }
 
         .word.current {
             background-color: var(--current-word-bg);
-            border-bottom-color: var(--current-word-border);
-            color: var(--text-main);
+            border-color: var(--current-word-border);
+            color: #1e3a8a;
+            font-weight: 600;
         }
 
         .word.correct {
             color: var(--success);
+            background-color: var(--success-bg);
         }
 
         .word.incorrect {
@@ -384,9 +317,12 @@
             text-decoration: underline wavy var(--error);
         }
 
-        /* Typing Input Box */
+        /* Ô nhập liệu */
         .input-wrapper {
-            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 14px;
         }
 
         .typing-input {
@@ -396,53 +332,114 @@
             padding: 14px 18px;
             border: 2px solid var(--border-color);
             border-radius: 10px;
-            background: var(--bg-card);
-            color: var(--text-main);
             outline: none;
-            transition: border-color 0.2s, box-shadow 0.2s;
+            background: #ffffff;
+            color: var(--text-main);
+            transition: border-color 0.15s, box-shadow 0.15s, background-color 0.15s;
         }
 
         .typing-input:focus {
-            border-color: var(--primary);
-            box-shadow: 0 0 0 4px var(--primary-light);
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
         }
 
         .typing-input.has-error {
             border-color: var(--error);
-            background-color: var(--error-bg);
+            background-color: #fff5f5;
         }
 
-        .ime-hint {
-            display: flex;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-top: 8px;
-            font-size: 0.82rem;
+        .typing-input:read-only {
+            background-color: #f1f5f9;
             color: var(--text-muted);
+            cursor: default;
         }
 
-        .action-bar {
+        .input-hint-row {
             display: flex;
             flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
-            gap: 10px;
-            margin-top: 16px;
+            gap: 8px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
         }
 
+        .ime-status {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        /* Nhóm nút điều khiển */
         .btn-group {
             display: flex;
             flex-wrap: wrap;
             gap: 10px;
+            align-items: center;
         }
 
-        /* Custom Text Drawer */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: all 0.18s ease;
+            font-family: var(--ui-font);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+        }
+
+        .btn-secondary {
+            background: #ffffff;
+            color: var(--primary);
+            border-color: var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary-light);
+            border-color: var(--accent);
+        }
+
+        .btn-warning {
+            background: var(--warning-bg);
+            color: var(--warning);
+            border-color: #fcd34d;
+        }
+
+        .btn-warning:hover {
+            background: #fde68a;
+        }
+
+        .btn-danger {
+            background: var(--error-bg);
+            color: var(--error);
+            border-color: #fca5a5;
+        }
+
+        .btn-danger:hover {
+            background: #fecaca;
+        }
+
+        /* Khung tự dán văn bản riêng */
         .custom-text-panel {
             display: none;
             margin-top: 16px;
-            padding-top: 16px;
-            border-top: 1px dashed var(--border-color);
+            padding: 16px;
+            background: var(--bg-subtle);
+            border: 1px dashed var(--accent);
+            border-radius: 10px;
         }
 
         .custom-text-panel.open {
@@ -455,140 +452,59 @@
             padding: 12px;
             border: 1px solid var(--border-color);
             border-radius: 8px;
-            background: var(--bg-body);
-            color: var(--text-main);
-            font-family: "Times New Roman", serif;
+            font-family: var(--typing-font);
             font-size: 1rem;
-            resize: vertical;
             margin-bottom: 10px;
-            outline: none;
+            resize: vertical;
         }
 
-        /* Guide Tables */
-        .guide-section h2 {
+        /* Bảng kết quả hiển thị ngay bên dưới (INLINE RESULT CARD) - KHÔNG che khung văn bản */
+        .inline-result-panel {
+            display: none;
+            margin-top: 20px;
+            padding: 20px 24px;
+            background: var(--primary-light);
+            border: 2px solid #93c5fd;
+            border-radius: 12px;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .inline-result-panel.open {
+            display: block;
+        }
+
+        .inline-result-panel h3 {
             font-size: 1.25rem;
             color: var(--primary);
-            margin-bottom: 12px;
-            padding-bottom: 8px;
-            border-bottom: 2px solid var(--primary-light);
-        }
-
-        .guide-section h3 {
-            font-size: 1.05rem;
-            margin: 18px 0 10px;
-            color: var(--text-main);
-        }
-
-        .table-responsive {
-            overflow-x: auto;
-            margin-bottom: 16px;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 0.92rem;
-        }
-
-        th, td {
-            border: 1px solid var(--border-color);
-            padding: 10px 12px;
-            text-align: left;
-        }
-
-        th {
-            background: var(--primary-light);
-            color: var(--primary);
-            font-weight: 700;
-        }
-
-        tr:nth-child(even) td {
-            background: var(--bg-body);
-        }
-
-        kbd {
-            display: inline-block;
-            padding: 2px 7px;
-            font-family: monospace;
-            font-size: 0.88rem;
-            font-weight: 700;
-            color: var(--text-main);
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-bottom-width: 2px;
-            border-radius: 5px;
-        }
-
-        .tips-list {
-            padding-left: 20px;
-            margin-top: 8px;
-        }
-
-        .tips-list li {
-            margin-bottom: 8px;
-        }
-
-        /* Modal Result */
-        .modal-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(15, 23, 42, 0.6);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            z-index: 100;
-            padding: 20px;
-        }
-
-        .modal-overlay.open {
-            display: flex;
-        }
-
-        .modal-box {
-            background: var(--bg-card);
-            border-radius: 14px;
-            max-width: 520px;
-            width: 100%;
-            padding: 28px;
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.25);
+            margin-bottom: 4px;
             text-align: center;
-            animation: popIn 0.25s ease;
         }
 
-        @keyframes popIn {
-            from { opacity: 0; transform: scale(0.92); }
-            to { opacity: 1; transform: scale(1); }
-        }
-
-        .modal-box h2 {
-            font-size: 1.5rem;
-            color: var(--primary);
-            margin-bottom: 6px;
-        }
-
-        .modal-subtitle {
+        .inline-result-subtitle {
             color: var(--text-muted);
-            font-size: 0.92rem;
-            margin-bottom: 20px;
+            font-size: 0.9rem;
+            text-align: center;
+            margin-bottom: 16px;
         }
 
         .result-grid {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
             gap: 12px;
-            margin-bottom: 22px;
+            margin-bottom: 14px;
         }
 
         .result-item {
-            background: var(--bg-body);
-            border: 1px solid var(--border-color);
+            background: #ffffff;
+            border: 1px solid #bfdbfe;
             border-radius: 10px;
-            padding: 14px;
+            padding: 12px;
+            text-align: center;
         }
 
         .result-item .val {
-            font-size: 1.8rem;
-            font-weight: 800;
+            font-size: 1.65rem;
+            font-weight: 700;
             color: var(--primary);
         }
 
@@ -596,122 +512,183 @@
             font-size: 0.8rem;
             color: var(--text-muted);
             font-weight: 600;
+            margin-top: 2px;
         }
 
-        /* Notice Toast */
+        /* Bảng Hướng dẫn gõ dấu & Lịch sử */
+        .section-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--primary-light);
+        }
+
+        .guide-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 18px;
+            margin-bottom: 20px;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            border: 1px solid var(--border-light);
+            border-radius: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.92rem;
+            background: #ffffff;
+        }
+
+        th, td {
+            padding: 10px 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        th {
+            background: var(--bg-subtle);
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        kbd {
+            display: inline-block;
+            padding: 2px 7px;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--primary);
+            background: var(--primary-light);
+            border: 1px solid #bfdbfe;
+            border-radius: 5px;
+        }
+
+        .tips-list {
+            padding-left: 20px;
+            color: var(--text-main);
+            font-size: 0.94rem;
+        }
+
+        .tips-list li {
+            margin-bottom: 8px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 32px 16px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Thông báo nhỏ góc màn hình */
         .toast {
             position: fixed;
             bottom: 20px;
             right: 20px;
-            background: var(--text-main);
-            color: var(--bg-card);
+            background: #0f172a;
+            color: #ffffff;
             padding: 10px 18px;
             border-radius: 8px;
-            font-size: 0.88rem;
-            font-weight: 600;
-            box-shadow: var(--shadow);
+            font-size: 0.9rem;
+            font-weight: 500;
+            box-shadow: var(--shadow-md);
             opacity: 0;
+            transform: translateY(12px);
             pointer-events: none;
-            transition: opacity 0.25s;
-            z-index: 120;
+            transition: all 0.25s ease;
+            z-index: 1000;
         }
 
         .toast.show {
             opacity: 1;
+            transform: translateY(0);
         }
 
-        footer {
-            text-align: center;
-            padding: 16px;
-            font-size: 0.82rem;
-            color: var(--text-muted);
-            border-top: 1px solid var(--border-color);
-            background: var(--bg-card);
-        }
-
-        /* Responsive */
         @media (max-width: 640px) {
-            .header-container { padding: 12px 14px; }
-            main { padding: 0 12px; margin: 14px auto; }
-            .card { padding: 14px; }
-            .typing-display, .typing-input { padding: 12px 14px; }
+            .card { padding: 16px; }
+            .typing-display { padding: 16px 16px 28px 16px; max-height: 240px; }
+            .stat-value { font-size: 1.25rem; }
         }
     </style>
 </head>
 <body>
 
-    <header>
-        <div class="header-container">
-            <div class="brand">
-                <div class="brand-icon">Ă</div>
-                <div>
-                    <h1>Luyện Gõ Phím Tiếng Việt</h1>
-                    <p>Phiên bản nội bộ (Offline) • Hỗ trợ Telex &amp; VNI mượt mà</p>
-                </div>
+    <header class="app-header">
+        <div class="header-inner">
+            <div>
+                <div class="brand-title">⌨ Luyện Gõ Phím Tiếng Việt Có Dấu</div>
+                <div class="brand-subtitle">Chạy hoàn toàn nội bộ (Offline) • Hỗ trợ bộ gõ Telex / VNI chuẩn xác</div>
             </div>
-            <nav class="nav-tabs">
-                <button class="tab-btn active" data-tab="practice">Luyện gõ</button>
-                <button class="tab-btn" data-tab="guide">Hướng dẫn gõ dấu</button>
-                <button class="tab-btn" data-tab="history">Lịch sử (<span id="historyCount">0</span>)</button>
-                <button class="theme-toggle" id="themeToggle" title="Chuyển giao diện Sáng / Tối">🌙 Tối</button>
+            <nav class="nav-tabs" aria-label="Điều hướng chính">
+                <button class="nav-tab-btn active" data-tab="practice">Luyện gõ</button>
+                <button class="nav-tab-btn" data-tab="guide">Hướng dẫn gõ dấu</button>
+                <button class="nav-tab-btn" data-tab="history">Lịch sử (<span id="historyCount">0</span>)</button>
             </nav>
         </div>
     </header>
 
-    <main>
+    <main class="container">
         <!-- TAB 1: LUYỆN GÕ -->
-        <section id="tab-practice" class="tab-content active">
-            <!-- Bảng thiết lập -->
+        <section id="tab-practice" class="tab-panel active">
             <div class="card">
-                <div class="controls-grid">
+                <!-- Thanh cấu hình -->
+                <div class="toolbar">
                     <div class="control-group">
                         <label for="categorySelect">Chủ đề văn bản</label>
                         <select id="categorySelect">
                             <option value="all">Tất cả chủ đề</option>
-                            <option value="hanhchinh">Văn bản hành chính - công sở</option>
-                            <option value="vanhoc">Văn học - trích đoạn</option>
-                            <option value="tintuc">Tin tức - đời sống</option>
-                            <option value="kynang">Kỹ năng &amp; học tập</option>
+                            <option value="Hành chính - Văn phòng">Hành chính - Văn phòng</option>
+                            <option value="Văn học - Đời sống">Văn học - Đời sống</option>
+                            <option value="Tin tức - Chuyển đổi số">Tin tức - Chuyển đổi số</option>
+                            <option value="Kỹ năng - Giáo dục">Kỹ năng - Giáo dục</option>
                         </select>
                     </div>
-
+                    <div class="control-group">
+                        <label for="articleSelect">Chọn bài luyện</label>
+                        <select id="articleSelect"></select>
+                    </div>
                     <div class="control-group">
                         <label for="timeModeSelect">Chế độ thời gian</label>
                         <select id="timeModeSelect">
-                            <option value="up">Đếm lên (Hết đoạn văn)</option>
+                            <option value="0">Tự do (đếm lên)</option>
                             <option value="60">Đếm ngược 1 phút</option>
                             <option value="180">Đếm ngược 3 phút</option>
                             <option value="300">Đếm ngược 5 phút</option>
                         </select>
                     </div>
-
                     <div class="control-group">
-                        <label for="fontSelect">Font chữ tiếng Việt</label>
+                        <label for="fontSelect">Font chữ hiển thị</label>
                         <select id="fontSelect">
-                            <option value='"Times New Roman", Times, Georgia, serif'>Times New Roman (Khuyên dùng)</option>
-                            <option value='Arial, Helvetica, sans-serif'>Arial (Rõ nét, hiện đại)</option>
-                            <option value='"Segoe UI", Tahoma, sans-serif'>Segoe UI (Hệ thống Windows)</option>
-                            <option value='Georgia, serif'>Georgia (Cổ điển, dễ đọc)</option>
-                            <option value='"Courier New", Courier, monospace'>Courier New (Đều chữ)</option>
+                            <option value='"Times New Roman", Times, serif' selected>Times New Roman</option>
+                            <option value='Arial, Helvetica, sans-serif'>Arial</option>
+                            <option value='"Segoe UI", Tahoma, sans-serif'>Segoe UI</option>
+                            <option value='Georgia, serif'>Georgia</option>
+                            <option value='"Courier New", Courier, monospace'>Courier New</option>
                         </select>
                     </div>
-
                     <div class="control-group">
-                        <label for="fontSizeSelect">Cỡ chữ hiển thị</label>
-                        <select id="fontSizeSelect">
-                            <option value="20px">Nhỏ (20px)</option>
-                            <option value="24px" selected>Vừa (24px)</option>
-                            <option value="28px">Lớn (28px)</option>
-                            <option value="32px">Rất lớn (32px)</option>
+                        <label for="sizeSelect">Cỡ chữ</label>
+                        <select id="sizeSelect">
+                            <option value="18px">Nhỏ (18px)</option>
+                            <option value="22px" selected>Vừa (22px)</option>
+                            <option value="26px">Lớn (26px)</option>
+                            <option value="30px">Rất lớn (30px)</option>
                         </select>
                     </div>
                 </div>
-            </div>
 
-            <!-- Khu vực đo lường và gõ phím -->
-            <div class="card">
-                <!-- Chỉ số thời gian thực -->
-                <div class="stats-grid">
+                <!-- Thanh thống kê thời gian thực -->
+                <div class="stats-bar">
                     <div class="stat-box">
                         <div class="stat-value" id="statTime">00:00</div>
                         <div class="stat-label" id="statTimeLabel">Thời gian</div>
@@ -730,58 +707,54 @@
                     </div>
                     <div class="stat-box">
                         <div class="stat-value error" id="statErrors">0</div>
-                        <div class="stat-label">Từ lỗi sai</div>
+                        <div class="stat-label">Từ lỗi</div>
                     </div>
                     <div class="stat-box">
-                        <div class="stat-value" id="statProgress">0 / 0</div>
-                        <div class="stat-label">Số từ đã gõ</div>
+                        <div class="stat-value" id="statProgress">0%</div>
+                        <div class="stat-label">Tiến độ</div>
                     </div>
                 </div>
 
-                <!-- Thanh tiến độ -->
-                <div class="progress-wrapper">
-                    <div class="progress-bar" id="progressBar"></div>
+                <div class="progress-track" aria-label="Tiến độ bài gõ">
+                    <div class="progress-fill" id="progressFill"></div>
                 </div>
 
-                <!-- Tiêu đề bài tập -->
-                <div class="text-meta">
+                <!-- Thông tin bài viết -->
+                <div class="article-meta">
                     <div>
-                        <span class="text-badge" id="textCategoryBadge">Văn bản hành chính</span>
-                        <strong id="textTitle" style="margin-left: 8px; color: var(--text-main);">Đang tải...</strong>
+                        <span class="article-title" id="articleTitle">Đang tải bài...</span>
+                        <span class="badge" id="articleCategory">Chủ đề</span>
                     </div>
-                    <span id="wordCountInfo">0 từ</span>
+                    <div id="wordCounterText">0 / 0 từ</div>
                 </div>
 
-                <!-- Khu vực hiển thị đoạn văn -->
-                <div class="typing-display" id="typingDisplay" aria-live="polite"></div>
+                <!-- Khung hiển thị văn bản mẫu (cuộn nội bộ độc lập) -->
+                <div class="typing-display" id="typingDisplay" tabindex="-1" aria-live="polite"></div>
 
-                <!-- Ô nhập liệu tối ưu IME -->
+                <!-- Ô nhập liệu -->
                 <div class="input-wrapper">
                     <input
                         type="text"
                         id="typingInput"
                         class="typing-input"
-                        placeholder="Bắt đầu gõ từ đầu tiên tại đây (nhấn phím Cách để chuyển từ tiếp theo)..."
+                        placeholder="Bắt đầu gõ từ đầu tiên tại đây (nhấn phím Cách sau mỗi từ)..."
                         autocomplete="off"
                         autocorrect="off"
                         autocapitalize="off"
                         spellcheck="false"
                     >
-                </div>
-
-                <div class="ime-hint">
-                    <span>💡 Mẹo: Ứng dụng tự động chờ bộ gõ tiếng Việt (Unikey / EVKey / Telex / VNI) ghép dấu xong trước khi kiểm tra lỗi.</span>
-                    <span id="imeStatus">Trạng thái: Sẵn sàng</span>
-                </div>
-
-                <!-- Các nút thao tác -->
-                <div class="action-bar">
-                    <div class="btn-group">
-                        <button class="btn btn-primary" id="btnReset">↻ Bắt đầu lại</button>
-                        <button class="btn btn-secondary" id="btnChangeText">🔀 Đổi bài tập khác</button>
-                        <button class="btn btn-secondary" id="btnToggleCustom">✎ Tự nhập / dán văn bản</button>
+                    <div class="input-hint-row">
+                        <span>Mẹo: Bật UniKey / EVKey / bộ gõ tiếng Việt (Telex hoặc VNI) và gõ liên tục, nhấn <strong>Space</strong> để qua từ tiếp theo.</span>
+                        <span class="ime-status" id="imeStatus">Trạng thái: Sẵn sàng</span>
                     </div>
-                    <button class="btn btn-secondary" id="btnFinishEarly" title="Kết thúc và xem thống kê ngay">✓ Kết thúc sớm</button>
+                </div>
+
+                <!-- Các nút điều khiển -->
+                <div class="btn-group">
+                    <button class="btn btn-primary" id="btnRestart">↻ Bắt đầu lại</button>
+                    <button class="btn btn-secondary" id="btnNextArticle">🔀 Đổi bài khác</button>
+                    <button class="btn btn-warning" id="btnPause">⏸ Tạm dừng</button>
+                    <button class="btn btn-secondary" id="btnToggleCustom">✎ Tự nhập văn bản</button>
                 </div>
 
                 <!-- Khung tự dán văn bản riêng -->
@@ -795,165 +768,178 @@
                         <button class="btn btn-secondary" id="btnCancelCustom">Đóng</button>
                     </div>
                 </div>
+
+                <!-- Bảng kết quả hiển thị ngay bên dưới (INLINE RESULT CARD) -->
+                <div class="inline-result-panel" id="inlineResultPanel">
+                    <h3>✓ Hoàn thành bài luyện gõ!</h3>
+                    <p class="inline-result-subtitle">Khung văn bản phía trên vẫn được giữ nguyên vị trí để bạn dễ dàng xem lại các từ đúng (xanh lá) và sai (đỏ).</p>
+
+                    <div class="result-grid">
+                        <div class="result-item">
+                            <div class="val" id="resWpm">0</div>
+                            <div class="lbl">WPM (Từ / phút)</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="val" id="resAccuracy" style="color: var(--success);">0%</div>
+                            <div class="lbl">Độ chính xác</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="val" id="resCpm">0</div>
+                            <div class="lbl">CPM (Ký tự / phút)</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="val" id="resTime">00:00</div>
+                            <div class="lbl">Tổng thời gian</div>
+                        </div>
+                    </div>
+
+                    <p id="resDetail" style="font-size: 0.92rem; color: var(--text-main); text-align: center; margin-bottom: 16px;"></p>
+
+                    <div class="btn-group" style="justify-content: center;">
+                        <button class="btn btn-primary" id="btnResultRetry">↻ Luyện lại bài này</button>
+                        <button class="btn btn-secondary" id="btnResultNext">🔀 Bài tiếp theo</button>
+                    </div>
+                </div>
             </div>
         </section>
 
-        <!-- TAB 2: HƯỚNG DẪN GÕ TIẾNG VIỆT -->
-        <section id="tab-guide" class="tab-content">
-            <div class="card guide-section">
-                <h2>Hướng dẫn gõ tiếng Việt có dấu (Telex &amp; VNI)</h2>
-                <p style="color: var(--text-muted); margin-bottom: 16px;">
-                    Để gõ tiếng Việt có dấu mượt mà trên máy tính, bạn nên bật bộ gõ như <strong>UniKey</strong>, <strong>EVKey</strong> hoặc bộ gõ tiếng Việt tích hợp sẵn trên Windows/macOS với bảng mã <strong>Unicode</strong>.
-                </p>
-
-                <h3>1. Bảng quy tắc gõ kiểu TELEX</h3>
-                <div class="table-responsive">
+        <!-- TAB 2: HƯỚNG DẪN GÕ DẤU -->
+        <section id="tab-guide" class="tab-panel">
+            <div class="card">
+                <h2 class="section-title">1. Quy tắc gõ dấu thanh (Telex & VNI)</h2>
+                <div class="table-wrap" style="margin-bottom: 24px;">
                     <table>
                         <thead>
                             <tr>
-                                <th>Nhóm quy tắc</th>
-                                <th>Ký tự cần tạo</th>
-                                <th>Phím gõ (Telex)</th>
-                                <th>Ví dụ minh họa</th>
+                                <th>Tên dấu</th>
+                                <th>Ký hiệu</th>
+                                <th>Kiểu gõ Telex</th>
+                                <th>Kiểu gõ VNI</th>
+                                <th>Ví dụ</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td rowspan="7"><strong>Dấu chữ cái (Mũ, móc, gạch)</strong></td>
-                                <td>â</td>
-                                <td><kbd>a</kbd> + <kbd>a</kbd></td>
-                                <td>t<strong>aa</strong>m → tâm</td>
-                            </tr>
-                            <tr>
-                                <td>ă</td>
-                                <td><kbd>a</kbd> + <kbd>w</kbd></td>
-                                <td>b<strong>aw</strong>ng → băng</td>
-                            </tr>
-                            <tr>
-                                <td>ê</td>
-                                <td><kbd>e</kbd> + <kbd>e</kbd></td>
-                                <td>l<strong>ee</strong>n → lên</td>
-                            </tr>
-                            <tr>
-                                <td>ô</td>
-                                <td><kbd>o</kbd> + <kbd>o</kbd></td>
-                                <td>t<strong>oo</strong>i → tôi</td>
-                            </tr>
-                            <tr>
-                                <td>ơ</td>
-                                <td><kbd>o</kbd> + <kbd>w</kbd></td>
-                                <td>tr<strong>ow</strong>i → trơi</td>
-                            </tr>
-                            <tr>
-                                <td>ư</td>
-                                <td><kbd>u</kbd> + <kbd>w</kbd> (hoặc <kbd>w</kbd>)</td>
-                                <td>th<strong>uw</strong> → thư</td>
-                            </tr>
-                            <tr>
-                                <td>đ</td>
-                                <td><kbd>d</kbd> + <kbd>d</kbd></td>
-                                <td><strong>dd</strong>i → đi</td>
-                            </tr>
-                            <tr>
-                                <td rowspan="6"><strong>Dấu thanh (5 thanh điệu &amp; xóa dấu)</strong></td>
-                                <td>Dấu sắc (´)</td>
+                                <td>Dấu sắc</td>
+                                <td>´</td>
                                 <td><kbd>s</kbd></td>
-                                <td>tieeng<strong>s</strong> → tiếng</td>
+                                <td><kbd>1</kbd></td>
+                                <td><code>toans</code> / <code>toan1</code> → <strong>toán</strong></td>
                             </tr>
                             <tr>
-                                <td>Dấu huyền (`)</td>
+                                <td>Dấu huyền</td>
+                                <td>`</td>
                                 <td><kbd>f</kbd></td>
-                                <td>ngooi<strong>f</strong> → ngồi</td>
+                                <td><kbd>2</kbd></td>
+                                <td><code>nhaf</code> / <code>nha2</code> → <strong>nhà</strong></td>
                             </tr>
                             <tr>
-                                <td>Dấu hỏi (ˀ)</td>
+                                <td>Dấu hỏi</td>
+                                <td>?</td>
                                 <td><kbd>r</kbd></td>
-                                <td>hooc<strong>r</strong> → học hỏi (hoi<strong>r</strong>)</td>
+                                <td><kbd>3</kbd></td>
+                                <td><code>hori</code> / <code>hoi3</code> → <strong>hỏi</strong></td>
                             </tr>
                             <tr>
-                                <td>Dấu ngã (˜)</td>
+                                <td>Dấu ngã</td>
+                                <td>~</td>
                                 <td><kbd>x</kbd></td>
-                                <td>ngaa<strong>x</strong> → ngã</td>
+                                <td><kbd>4</kbd></td>
+                                <td><code>ngax</code> / <code>nga4</code> → <strong>ngã</strong></td>
                             </tr>
                             <tr>
-                                <td>Dấu nặng (.)</td>
+                                <td>Dấu nặng</td>
+                                <td>.</td>
                                 <td><kbd>j</kbd></td>
-                                <td>ddaw<strong>j</strong>t → đặt</td>
+                                <td><kbd>5</kbd></td>
+                                <td><code>nangj</code> / <code>nang5</code> → <strong>nặng</strong></td>
                             </tr>
                             <tr>
                                 <td>Xóa dấu thanh</td>
+                                <td>—</td>
                                 <td><kbd>z</kbd></td>
-                                <td>tiếng + <kbd>z</kbd> → tiêng</td>
+                                <td><kbd>0</kbd></td>
+                                <td><code>toánz</code> / <code>toán0</code> → <strong>toan</strong></td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
 
-                <h3>2. Bảng quy tắc gõ kiểu VNI</h3>
-                <div class="table-responsive">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Phím số (VNI)</th>
-                                <th>Tác dụng</th>
-                                <th>Ví dụ minh họa</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr><td><kbd>1</kbd></td><td>Dấu sắc (´)</td><td>a + 1 → á, toan1 → toán</td></tr>
-                            <tr><td><kbd>2</kbd></td><td>Dấu huyền (`)</td><td>a + 2 → à, nha2 → nhà</td></tr>
-                            <tr><td><kbd>3</kbd></td><td>Dấu hỏi (ˀ)</td><td>a + 3 → ả, hoi3 → hỏi</td></tr>
-                            <tr><td><kbd>4</kbd></td><td>Dấu ngã (˜)</td><td>a + 4 → ã, nga4 → ngã</td></tr>
-                            <tr><td><kbd>5</kbd></td><td>Dấu nặng (.)</td><td>a + 5 → ạ, ban5 → bạn</td></tr>
-                            <tr><td><kbd>6</kbd></td><td>Dấu mũ (â, ê, ô)</td><td>a6 → â, e6 → ê, o6 → ô</td></tr>
-                            <tr><td><kbd>7</kbd></td><td>Dấu móc (ơ, ư)</td><td>o7 → ơ, u7 → ư</td></tr>
-                            <tr><td><kbd>8</kbd></td><td>Dấu trăng (ă)</td><td>a8 → ă, naw8m → năm</td></tr>
-                            <tr><td><kbd>9</kbd></td><td>Gạch ngang chữ đ</td><td>d9 → đ, d9i → đi</td></tr>
-                            <tr><td><kbd>0</kbd></td><td>Xóa dấu thanh</td><td>toán + 0 → toan</td></tr>
-                        </tbody>
-                    </table>
+                <h2 class="section-title">2. Quy tắc gõ nguyên âm có mũ, móc và chữ Đ</h2>
+                <div class="guide-grid">
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Chữ cái</th>
+                                    <th>Telex</th>
+                                    <th>VNI</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><strong>â</strong></td><td><kbd>aa</kbd></td><td><kbd>a6</kbd></td></tr>
+                                <tr><td><strong>ă</strong></td><td><kbd>aw</kbd></td><td><kbd>a8</kbd></td></tr>
+                                <tr><td><strong>ê</strong></td><td><kbd>ee</kbd></td><td><kbd>e6</kbd></td></tr>
+                                <tr><td><strong>ô</strong></td><td><kbd>oo</kbd></td><td><kbd>o6</kbd></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Chữ cái</th>
+                                    <th>Telex</th>
+                                    <th>VNI</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><strong>ơ</strong></td><td><kbd>ow</kbd></td><td><kbd>o7</kbd></td></tr>
+                                <tr><td><strong>ư</strong></td><td><kbd>uw</kbd> hoặc <kbd>w</kbd></td><td><kbd>u7</kbd></td></tr>
+                                <tr><td><strong>đ</strong></td><td><kbd>dd</kbd></td><td><kbd>d9</kbd></td></tr>
+                                <tr><td><strong>ươ</strong></td><td><kbd>uow</kbd></td><td><kbd>uo7</kbd></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
 
-                <h3>3. Lưu ý khi đặt dấu &amp; Mẹo gõ nhanh 10 ngón</h3>
+                <h2 class="section-title">3. Mẹo gõ tiếng Việt nhanh và chính xác</h2>
                 <ul class="tips-list">
-                    <li><strong>Gõ dấu ở cuối từ:</strong> Bạn không cần gõ dấu ngay sau nguyên âm. Với kiểu Telex/VNI hiện đại (đặt dấu tự do), bạn có thể gõ hết các chữ cái rồi mới bấm phím dấu ở cuối (ví dụ: <code>truongw + f</code> → <code>trường</code>).</li>
-                    <li><strong>Tư thế đặt tay chuẩn 10 ngón:</strong> Đặt hai ngón trỏ lên hai phím có gờ nổi <kbd>F</kbd> và <kbd>J</kbd>. Tay trái phụ trách hàng <code>A S D F</code>, tay phải phụ trách <code>J K L ;</code>, hai ngón cái đặt nhẹ trên phím <kbd>Space</kbd> (Cách).</li>
-                    <li><strong>Ưu tiên độ chính xác trước tốc độ:</strong> Gõ đều tay, hạn chế nhìn xuống bàn phím. Khi độ chính xác duy trì ổn định trên <strong>95%</strong>, tốc độ (WPM) sẽ tự động tăng lên.</li>
-                    <li><strong>Quy tắc dấu tiếng Việt chuẩn (hoà / hòa, thuỷ / thủy):</strong> Phần mềm sẽ so sánh chính xác từng ký tự theo văn bản mẫu, hãy chú ý vị trí dấu thanh hiển thị trên màn hình.</li>
+                    <li><strong>Gõ dấu thanh ở cuối từ:</strong> Bạn không cần gõ dấu ngay sau nguyên âm. Ví dụ muốn gõ <em>"nghiêng"</em>, chỉ cần gõ <code>nghieeng</code> rồi thêm dấu thanh ở cuối từ, bộ gõ sẽ tự đặt đúng vị trí.</li>
+                    <li><strong>Giữ nguyên tư thế 10 ngón:</strong> Đặt hai ngón trỏ lên phím <strong>F</strong> và <strong>J</strong> (hai phím có gờ nổi), gõ nhẹ nhàng và nhìn vào màn hình thay vì nhìn xuống bàn phím.</li>
+                    <li><strong>Ưu tiên độ chính xác trước tốc độ:</strong> Duy trì độ chính xác trên 95% giúp hình thành phản xạ đúng, từ đó tốc độ WPM sẽ tăng tự nhiên và ổn định.</li>
+                    <li><strong>Lưu ý dấu câu:</strong> Gõ liền dấu phẩy (<code>,</code>), dấu chấm (<code>.</code>), dấu hai chấm (<code>:</code>) vào ngay sau từ rồi mới nhấn phím Cách (Space).</li>
                 </ul>
             </div>
         </section>
 
         <!-- TAB 3: LỊCH SỬ LUYỆN TẬP -->
-        <section id="tab-history" class="tab-content">
+        <section id="tab-history" class="tab-panel">
             <div class="card">
-                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;">
-                    <div>
-                        <h2 style="font-size: 1.25rem; color: var(--primary);">Lịch sử luyện tập cục bộ</h2>
-                        <p style="font-size: 0.85rem; color: var(--text-muted);">Dữ liệu được lưu trữ hoàn toàn trên trình duyệt máy của bạn (localStorage).</p>
-                    </div>
-                    <button class="btn btn-danger" id="btnClearHistory">Xóa toàn bộ lịch sử</button>
+                <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
+                    <h2 class="section-title" style="margin-bottom:0; border-bottom:none; padding-bottom:0;">Lịch sử luyện tập (tối đa 50 lượt gần nhất)</h2>
+                    <button class="btn btn-danger" id="btnClearHistory">🗑 Xóa lịch sử</button>
                 </div>
 
-                <div class="table-responsive">
+                <div class="table-wrap">
                     <table>
                         <thead>
                             <tr>
                                 <th>#</th>
-                                <th>Ngày giờ</th>
-                                <th>Bài luyện tập</th>
-                                <th>Tốc độ (WPM)</th>
+                                <th>Thời gian lưu</th>
+                                <th>Bài luyện</th>
+                                <th>Chủ đề</th>
+                                <th>WPM</th>
                                 <th>CPM</th>
                                 <th>Chính xác</th>
-                                <th>Thời gian</th>
-                                <th>Lỗi sai</th>
+                                <th>Từ lỗi</th>
+                                <th>Thời lượng</th>
                             </tr>
                         </thead>
                         <tbody id="historyTableBody">
                             <tr>
-                                <td colspan="8" style="text-align: center; color: var(--text-muted); padding: 24px;">
-                                    Chưa có lịch sử luyện tập nào. Hãy hoàn thành một bài gõ để lưu kết quả!
-                                </td>
+                                <td colspan="9" class="empty-state">Chưa có lịch sử luyện tập nào. Hãy hoàn thành một bài gõ để lưu kết quả!</td>
                             </tr>
                         </tbody>
                     </table>
@@ -962,145 +948,76 @@
         </section>
     </main>
 
-    <!-- Hộp thoại tổng kết kết quả -->
-    <div class="modal-overlay" id="resultModal">
-        <div class="modal-box">
-            <h2>Hoàn thành bài luyện gõ!</h2>
-            <p class="modal-subtitle" id="modalSubtitle">Dưới đây là thống kê chi tiết phiên luyện tập của bạn.</p>
-
-            <div class="result-grid">
-                <div class="result-item">
-                    <div class="val" id="resWpm">0</div>
-                    <div class="lbl">WPM (Từ / phút)</div>
-                </div>
-                <div class="result-item">
-                    <div class="val" id="resAccuracy" style="color: var(--success);">0%</div>
-                    <div class="lbl">Độ chính xác</div>
-                </div>
-                <div class="result-item">
-                    <div class="val" id="resCpm" style="font-size: 1.4rem;">0</div>
-                    <div class="lbl">CPM (Ký tự / phút)</div>
-                </div>
-                <div class="result-item">
-                    <div class="val" id="resTime" style="font-size: 1.4rem;">00:00</div>
-                    <div class="lbl">Tổng thời gian</div>
-                </div>
-            </div>
-
-            <p id="resDetail" style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 20px;"></p>
-
-            <div class="btn-group" style="justify-content: center;">
-                <button class="btn btn-primary" id="btnModalRetry">↻ Luyện lại bài này</button>
-                <button class="btn btn-secondary" id="btnModalNext">🔀 Bài tiếp theo</button>
-                <button class="btn btn-secondary" id="btnModalClose">Đóng</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Thông báo nhanh -->
-    <div class="toast" id="toast">Đã lưu kết quả!</div>
-
-    <footer>
-        Ứng dụng luyện gõ phím tiếng Việt chạy nội bộ (Offline 100%) • Không gửi dữ liệu ra ngoài.
-    </footer>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <script>
         (function () {
             "use strict";
 
-            // =========================================================================
-            // 1. KHO VĂN BẢN TIẾNG VIỆT CÓ DẤU PHONG PHÚ (ĐA DẠNG & DÀI)
-            // =========================================================================
-            const TEXT_LIBRARY = [
+            // Kho 8 văn bản tiếng Việt dài có dấu (chia đều 4 chủ đề)
+            const ARTICLES = [
                 {
-                    id: "hc1",
-                    category: "hanhchinh",
-                    categoryName: "Văn bản hành chính",
-                    title: "Thông báo lịch họp giao ban đầu tuần",
-                    content: "Căn cứ vào kế hoạch công tác quý này và tình hình triển khai nhiệm vụ tại các phòng ban chuyên môn, Ban Giám đốc trân trọng thông báo lịch họp giao ban định kỳ vào sáng thứ Hai tuần tới. Nội dung cuộc họp tập trung đánh giá tiến độ thực hiện các chỉ tiêu trọng tâm, rà soát những khó khăn vướng mắc phát sinh trong quá trình phối hợp và thống nhất phương án giải quyết kịp thời. Đề nghị trưởng các bộ phận chuẩn bị báo cáo ngắn gọn, số liệu chính xác, gửi về phòng Hành chính Tổng hợp trước cuối giờ chiều thứ Sáu để tổng hợp trình lãnh đạo xem xét. Rất mong toàn thể cán bộ, nhân viên sắp xếp công việc hợp lý và có mặt đầy đủ, đúng giờ tại phòng họp lớn tầng hai."
+                    id: "hc-1",
+                    category: "Hành chính - Văn phòng",
+                    title: "Thông báo nâng cao hiệu quả công việc hành chính",
+                    content: "Trong bối cảnh khối lượng hồ sơ và văn bản hành chính ngày càng tăng, việc rèn luyện kỹ năng soạn thảo nhanh và chính xác đóng vai trò hết sức quan trọng đối với mỗi cán bộ, công chức. Tất cả các báo cáo tổng kết, biên bản cuộc họp và công văn chỉ đạo đều cần được trình bày rõ ràng, đúng thể thức và không sai lỗi chính tả tiếng Việt. Khi mỗi cá nhân chủ động nâng cao tốc độ gõ phím cùng tư duy sắp xếp thông tin mạch lạc, tiến độ giải quyết công việc của toàn cơ quan sẽ được cải thiện đáng kể, góp phần nâng cao chất lượng phục vụ người dân và doanh nghiệp."
                 },
                 {
-                    id: "hc2",
-                    category: "hanhchinh",
-                    categoryName: "Văn bản hành chính",
-                    title: "Báo cáo tổng kết công tác chuyển đổi số",
-                    content: "Trong năm vừa qua, công tác ứng dụng công nghệ thông tin và chuyển đổi số tại đơn vị đã đạt được nhiều kết quả tích cực và thiết thực. Hệ thống quản lý văn bản điện tử được đưa vào vận hành đồng bộ, giúp giảm đáng kể thời gian xử lý hồ sơ và tiết kiệm chi phí văn phòng phẩm. Tỷ lệ văn bản đi và đến được ký số, luân chuyển hoàn toàn trên môi trường mạng đạt trên chín mươi phần trăm. Bên cạnh đó, việc tổ chức các lớp tập huấn kỹ năng số và an toàn thông tin đã nâng cao nhận thức cũng như năng lực làm việc cho đội ngũ chuyên viên. Trong thời gian tới, đơn vị sẽ tiếp tục đầu tư nâng cấp hạ tầng kỹ thuật, tối ưu hóa quy trình nghiệp vụ và đảm bảo tính bảo mật tuyệt đối cho dữ liệu nội bộ."
+                    id: "hc-2",
+                    category: "Hành chính - Văn phòng",
+                    title: "Quy trình tiếp nhận và lưu trữ tài liệu điện tử",
+                    content: "Để bảo đảm an toàn thông tin và thuận tiện trong quá trình tra cứu, các phòng ban cần thực hiện nghiêm túc quy trình số hóa và lưu trữ tài liệu điện tử. Mỗi tệp văn bản khi ban hành phải được đặt tên ngắn gọn, thống nhất theo ngày tháng và nội dung trích yếu, đồng thời lưu vào đúng thư mục quy định trên hệ thống nội bộ. Việc kiểm tra định kỳ các bản sao lưu giúp hạn chế tối đa rủi ro mất mát dữ liệu khi xảy ra sự cố kỹ thuật, đồng thời hỗ trợ công tác báo cáo nhanh chóng và chính xác khi lãnh đạo yêu cầu."
                 },
                 {
-                    id: "vh1",
-                    category: "vanhoc",
-                    categoryName: "Văn học - trích đoạn",
-                    title: "Buổi sáng yên bình nơi làng quê",
-                    content: "Mặt trời vừa nhô lên khỏi rặng tre xanh, những tia nắng đầu tiên nhẹ nhàng xuyên qua kẽ lá, đậu xuống mặt sân gạch còn đọng sương đêm. Không khí buổi sớm trong lành và dịu mát lạ thường, thoang thoảng mùi hương lúa chín từ cánh đồng xa đưa lại. Dọc theo con đường đất nhỏ uốn lượn quanh bờ đê, tiếng chim hót ríu rít hòa cùng nhịp bước chân vội vã của người dân ra đồng làm việc. Bên hiên nhà, cụ già ngồi nhâm nhi chén trà nóng, ánh mắt hiền từ dõi theo lũ trẻ đang tung tăng cắp sách tới trường. Một ngày mới lại bắt đầu bằng sự giản dị, ấm áp và tràn đầy sức sống của quê hương thanh bình."
+                    id: "vh-1",
+                    category: "Văn học - Đời sống",
+                    title: "Buổi sáng yên bình bên dòng sông quê hương",
+                    content: "Mỗi khi bình minh vừa ló dạng sau rặng tre xanh, mặt sông quê hương lại khoác lên mình lớp sương mỏng dịu nhẹ và lấp lánh ánh nắng đầu ngày. Tiếng chim hót ríu rít trên cành cây hòa cùng nhịp chèo khua nước đều đặn của những chiếc xuồng nhỏ chở đầy rau củ ra chợ sáng tạo nên bức tranh đời sống thật giản dị mà ấm áp. Dù đi xa đến đâu, hình ảnh buổi sáng thanh bình ấy vẫn luôn in đậm trong ký ức mỗi người, như một điểm tựa tinh thần vững chắc giữa nhịp sống hiện đại đầy vội vã."
                 },
                 {
-                    id: "vh2",
-                    category: "vanhoc",
-                    categoryName: "Văn học - trích đoạn",
-                    title: "Mùa thu và những ký ức đẹp",
-                    content: "Mùa thu bao giờ cũng mang theo một vẻ đẹp dịu dàng và sâu lắng khiến lòng người trở nên thư thái hơn. Những cơn gió heo may se lạnh khẽ lay động hàng cây ven đường, làm rơi vài chiếc lá vàng xoay tròn trong không gian tĩnh lặng. Chiều thu buông xuống thật chậm, bầu trời trong xanh cao vời vợi điểm xuyết những dải mây trắng mỏng manh trôi lững lờ. Người đi xa chợt nhớ về những buổi tan trường rộn rã tiếng cười, nhớ hương hoa sữa nồng nàn góc phố cũ và nhớ bữa cơm chiều ấm cúng bên gia đình. Có lẽ chính sự bình yên ấy đã khiến mùa thu luôn chiếm một vị trí rất riêng trong ký ức của mỗi con người."
+                    id: "vh-2",
+                    category: "Văn học - Đời sống",
+                    title: "Giá trị của những buổi sum họp gia đình",
+                    content: "Giữa bộn bề công việc và những lo toan thường nhật, bữa cơm tối sum họp luôn là khoảnh khắc quý giá nhất để các thành viên trong gia đình gắn kết với nhau hơn. Khi mọi người cùng ngồi lại bên mâm cơm nóng hổi, gác lại điện thoại và lắng nghe nhau kể chuyện một ngày đã qua, mọi mệt mỏi dường như đều tan biến. Chính sự quan tâm chân thành từ những điều bình dị ấy đã nuôi dưỡng tình yêu thương bền chặt và tạo nên sức mạnh giúp mỗi người vững vàng bước qua thử thách."
                 },
                 {
-                    id: "tt1",
-                    category: "tintuc",
-                    categoryName: "Tin tức - đời sống",
-                    title: "Phát triển du lịch xanh và bền vững",
-                    content: "Những năm gần đây, xu hướng du lịch xanh và thân thiện với môi trường đang ngày càng được nhiều du khách trong và ngoài nước lựa chọn. Thay vì tìm đến những điểm vui chơi đông đúc, nhiều gia đình ưu tiên trải nghiệm không gian thiên nhiên nguyên sơ, tìm hiểu văn hóa bản địa và thưởng thức ẩm thực địa phương. Tại nhiều tỉnh thành, chính quyền cùng người dân đã chung tay hạn chế rác thải nhựa, bảo tồn hệ sinh thái rừng ngập mặn và phát triển các mô hình lưu trú gần gũi với thiên nhiên. Cách làm này không chỉ giúp giữ gìn cảnh quan cho thế hệ tương lai mà còn tạo nguồn sinh kế ổn định, bền vững cho cộng đồng dân cư địa phương."
+                    id: "cn-1",
+                    category: "Tin tức - Chuyển đổi số",
+                    title: "Ứng dụng công nghệ số trong quản lý hiện đại",
+                    content: "Chuyển đổi số đang mở ra nhiều cơ hội thiết thực giúp các tổ chức tối ưu hóa quy trình vận hành và giảm thiểu thời gian xử lý thủ công. Nhờ việc triển khai các nền tảng làm việc trực tuyến và hệ thống quản lý dữ liệu tập trung, thông tin giữa các bộ phận được cập nhật kịp thời, minh bạch và chính xác hơn. Tuy nhiên, yếu tố quyết định thành công vẫn nằm ở con người, do đó việc đào tạo kỹ năng sử dụng máy tính thành thạo cho đội ngũ nhân sự luôn là ưu tiên hàng đầu."
                 },
                 {
-                    id: "tt2",
-                    category: "tintuc",
-                    categoryName: "Tin tức - đời sống",
-                    title: "Xây dựng thói quen đọc sách mỗi ngày",
-                    content: "Trong thời đại công nghệ phát triển nhanh chóng, việc duy trì thói quen đọc sách mỗi ngày trở thành một cách hữu hiệu để rèn luyện sự tập trung và bồi đắp tri thức. Dù chỉ dành ra hai mươi đến ba mươi phút trước khi đi ngủ hoặc vào buổi sáng sớm, người đọc vẫn có thể tiếp thu thêm nhiều góc nhìn mới mẻ và bổ ích. Sách không chỉ cung cấp kiến thức chuyên môn mà còn nuôi dưỡng tâm hồn, giúp chúng ta thấu hiểu bản thân và thế giới xung quanh sâu sắc hơn. Việc tạo lập một không gian đọc yên tĩnh, tạm rời xa màn hình điện thoại sẽ mang lại cảm giác thư giãn thực sự sau một ngày làm việc căng thẳng."
+                    id: "cn-2",
+                    category: "Tin tức - Chuyển đổi số",
+                    title: "Bảo mật thông tin cá nhân trên môi trường mạng",
+                    content: "Khi các giao dịch và hoạt động trao đổi thông tin ngày càng phổ biến trên môi trường số, ý thức tự bảo vệ dữ liệu cá nhân trở nên cần thiết hơn bao giờ hết. Người dùng nên thiết lập mật khẩu đủ mạnh, kết hợp chữ hoa, chữ thường, chữ số và ký tự đặc biệt, đồng thời tuyệt đối không chia sẻ mã xác thực cho người lạ. Bên cạnh đó, việc thường xuyên cập nhật phần mềm và cảnh giác với các đường liên kết không rõ nguồn gốc sẽ giúp phòng tránh hiệu quả nhiều rủi ro an ninh mạng."
                 },
                 {
-                    id: "kn1",
-                    category: "kynang",
-                    categoryName: "Kỹ năng & học tập",
-                    title: "Bí quyết quản lý thời gian hiệu quả",
-                    content: "Quản lý thời gian tốt không có nghĩa là làm thật nhiều việc cùng một lúc, mà là biết cách sắp xếp thứ tự ưu tiên cho những nhiệm vụ quan trọng nhất. Trước khi bắt đầu một ngày làm việc mới, bạn hãy dành khoảng năm phút để ghi ra ba mục tiêu cốt lõi cần hoàn thành. Trong quá trình thực hiện, hãy tập trung giải quyết dứt điểm từng việc một và hạn chế tối đa các yếu tố gây xao nhãng như thông báo mạng xã hội hay tin nhắn không khẩn cấp. Ngoài ra, việc dành những khoảng nghỉ ngắn hợp lý giữa các phiên làm việc sẽ giúp bộ não phục hồi năng lượng, duy trì sự minh mẫn và nâng cao hiệu suất lâu dài."
+                    id: "kn-1",
+                    category: "Kỹ năng - Giáo dục",
+                    title: "Phương pháp luyện gõ mười ngón bền vững",
+                    content: "Để gõ phím mười ngón thành thạo, người học cần bắt đầu từ việc đặt tay đúng vị trí cơ sở và kiên trì giữ nhịp độ đều đặn thay vì vội vàng chạy theo tốc độ ngay từ đầu. Mỗi ngày bạn chỉ cần dành ra khoảng mười lăm đến hai mươi phút luyện tập với các đoạn văn bản tiếng Việt có dấu rõ ràng để đôi tay quen dần với quy tắc ghép vần. Sau vài tuần thực hành nghiêm túc, bạn sẽ nhận thấy sự tiến bộ rõ rệt cả về độ chính xác lẫn sự thoải mái khi làm việc lâu trên máy tính."
                 },
                 {
-                    id: "kn2",
-                    category: "kynang",
-                    categoryName: "Kỹ năng & học tập",
-                    title: "Tầm quan trọng của kỹ năng gõ mười ngón",
-                    content: "Thành thạo kỹ năng gõ phím bằng mười ngón là một lợi thế lớn trong học tập và công việc văn phòng hiện đại. Khi không phải cúi xuống tìm từng phím chữ trên bàn phím, bạn có thể dồn toàn bộ sự chú ý vào nội dung văn bản đang soạn thảo trên màn hình. Điều này giúp mạch tư duy diễn ra liên tục, giảm thiểu sai sót chính tả và rút ngắn đáng kể thời gian hoàn thành báo cáo, email hay tài liệu dài. Chỉ cần kiên trì luyện tập đều đặn mỗi ngày khoảng mười lăm phút với tư thế đặt tay đúng chuẩn, chỉ sau vài tuần bạn sẽ nhận thấy tốc độ và độ chính xác của mình được cải thiện rõ rệt."
+                    id: "kn-2",
+                    category: "Kỹ năng - Giáo dục",
+                    title: "Xây dựng thói quen tự học suốt đời",
+                    content: "Tri thức nhân loại không ngừng thay đổi từng ngày, vì vậy khả năng tự học và thích nghi chính là chìa khóa giúp mỗi người phát triển bền vững trong sự nghiệp. Một kế hoạch học tập hiệu quả không cần quá phức tạp, mà quan trọng nhất là tính đều đặn và mục tiêu cụ thể theo từng tuần. Khi bạn biết cách ghi chép, hệ thống lại kiến thức đã học và áp dụng ngay vào thực tế công việc, việc tiếp thu kỹ năng mới sẽ trở nên nhẹ nhàng và mang lại hiệu quả lâu dài."
                 }
             ];
 
-            // =========================================================================
-            // 2. BIẾN TRẠNG THÁI (STATE)
-            // =========================================================================
-            const HISTORY_KEY = "vn_typing_practice_history_v1";
-            const THEME_KEY = "vn_typing_practice_theme_v1";
+            const STORAGE_KEY = "vn_typing_practice_history_v2";
+            const MAX_HISTORY = 50;
 
-            let currentTextObj = null;
-            let words = [];
-            let wordStatuses = []; // 'pending' | 'correct' | 'incorrect'
-            let currentWordIndex = 0;
+            // Tham chiếu DOM
+            const navTabBtns = document.querySelectorAll(".nav-tab-btn");
+            const tabPanels = document.querySelectorAll(".tab-panel");
 
-            let isStarted = false;
-            let isFinished = false;
-            let isComposing = false; // Cờ xử lý bộ gõ tiếng Việt (IME)
-
-            let timerInterval = null;
-            let startTime = null;
-            let elapsedSeconds = 0;
-            let timeMode = "up"; // 'up' hoặc số giây ('60', '180', '300')
-
-            let totalCorrectChars = 0;
-            let totalTypedWords = 0;
-            let totalErrorWords = 0;
-
-            // =========================================================================
-            // 3. THAM CHIẾU PHẦN TỬ DOM
-            // =========================================================================
             const categorySelect = document.getElementById("categorySelect");
+            const articleSelect = document.getElementById("articleSelect");
             const timeModeSelect = document.getElementById("timeModeSelect");
             const fontSelect = document.getElementById("fontSelect");
-            const fontSizeSelect = document.getElementById("fontSizeSelect");
+            const sizeSelect = document.getElementById("sizeSelect");
 
             const statTime = document.getElementById("statTime");
             const statTimeLabel = document.getElementById("statTimeLabel");
@@ -1109,90 +1026,134 @@
             const statAccuracy = document.getElementById("statAccuracy");
             const statErrors = document.getElementById("statErrors");
             const statProgress = document.getElementById("statProgress");
-            const progressBar = document.getElementById("progressBar");
+            const progressFill = document.getElementById("progressFill");
 
-            const textCategoryBadge = document.getElementById("textCategoryBadge");
-            const textTitle = document.getElementById("textTitle");
-            const wordCountInfo = document.getElementById("wordCountInfo");
+            const articleTitle = document.getElementById("articleTitle");
+            const articleCategory = document.getElementById("articleCategory");
+            const wordCounterText = document.getElementById("wordCounterText");
+
             const typingDisplay = document.getElementById("typingDisplay");
             const typingInput = document.getElementById("typingInput");
             const imeStatus = document.getElementById("imeStatus");
 
-            const btnReset = document.getElementById("btnReset");
-            const btnChangeText = document.getElementById("btnChangeText");
+            const btnRestart = document.getElementById("btnRestart");
+            const btnNextArticle = document.getElementById("btnNextArticle");
+            const btnPause = document.getElementById("btnPause");
             const btnToggleCustom = document.getElementById("btnToggleCustom");
-            const btnFinishEarly = document.getElementById("btnFinishEarly");
 
             const customTextPanel = document.getElementById("customTextPanel");
             const customTextarea = document.getElementById("customTextarea");
             const btnApplyCustom = document.getElementById("btnApplyCustom");
             const btnCancelCustom = document.getElementById("btnCancelCustom");
 
-            const tabButtons = document.querySelectorAll(".tab-btn");
-            const tabContents = document.querySelectorAll(".tab-content");
-            const themeToggle = document.getElementById("themeToggle");
+            const inlineResultPanel = document.getElementById("inlineResultPanel");
+            const resWpm = document.getElementById("resWpm");
+            const resAccuracy = document.getElementById("resAccuracy");
+            const resCpm = document.getElementById("resCpm");
+            const resTime = document.getElementById("resTime");
+            const resDetail = document.getElementById("resDetail");
+            const btnResultRetry = document.getElementById("btnResultRetry");
+            const btnResultNext = document.getElementById("btnResultNext");
 
             const historyCount = document.getElementById("historyCount");
             const historyTableBody = document.getElementById("historyTableBody");
             const btnClearHistory = document.getElementById("btnClearHistory");
-
-            const resultModal = document.getElementById("resultModal");
-            const resWpm = document.getElementById("resWpm");
-            const resCpm = document.getElementById("resCpm");
-            const resAccuracy = document.getElementById("resAccuracy");
-            const resTime = document.getElementById("resTime");
-            const resDetail = document.getElementById("resDetail");
-            const btnModalRetry = document.getElementById("btnModalRetry");
-            const btnModalNext = document.getElementById("btnModalNext");
-            const btnModalClose = document.getElementById("btnModalClose");
-
             const toastEl = document.getElementById("toast");
 
-            // =========================================================================
-            // 4. HÀM TIỆN ÍCH
-            // =========================================================================
-            function formatTime(sec) {
-                const s = Math.max(0, Math.floor(sec));
-                const mins = Math.floor(s / 60);
-                const rem = s % 60;
-                return String(mins).padStart(2, "0") + ":" + String(rem).padStart(2, "0");
+            // Trạng thái ứng dụng
+            let currentTextObj = null;
+            let words = [];
+            let wordStatuses = []; // null | "correct" | "incorrect"
+            let currentWordIndex = 0;
+
+            let isComposing = false;
+            let isStarted = false;
+            let isPaused = false;
+            let isFinished = false;
+
+            let timerInterval = null;
+            let elapsedSeconds = 0;
+            let timeLimitSeconds = 0; // 0 = tự do (đếm lên)
+            let correctCharsTotal = 0;
+            let totalTypedWords = 0;
+            let correctWordsCount = 0;
+            let totalErrorWords = 0;
+            let toastTimeout = null;
+
+            // Tiện ích định dạng thời gian MM:SS
+            function formatTime(totalSec) {
+                const sec = Math.max(0, Math.floor(totalSec));
+                const m = Math.floor(sec / 60);
+                const s = sec % 60;
+                return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
             }
 
             function showToast(msg) {
                 toastEl.textContent = msg;
                 toastEl.classList.add("show");
-                setTimeout(() => toastEl.classList.remove("show"), 2600);
+                clearTimeout(toastTimeout);
+                toastTimeout = setTimeout(() => {
+                    toastEl.classList.remove("show");
+                }, 2600);
             }
 
-            function normalizeText(raw) {
-                return raw.replace(/\s+/g, " ").trim();
-            }
+            // Chuyển tab
+            navTabBtns.forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    const target = btn.getAttribute("data-tab");
+                    navTabBtns.forEach((b) => b.classList.remove("active"));
+                    tabPanels.forEach((p) => p.classList.remove("active"));
+                    btn.classList.add("active");
+                    document.getElementById(`tab-${target}`).classList.add("active");
+                    if (target === "history") {
+                        renderHistory();
+                    }
+                });
+            });
 
-            // =========================================================================
-            // 5. QUẢN LÝ VĂN BẢN & HIỂN THỊ
-            // =========================================================================
-            function pickRandomText(excludeId = null) {
+            // Đổi font và cỡ chữ
+            fontSelect.addEventListener("change", () => {
+                document.documentElement.style.setProperty("--typing-font", fontSelect.value);
+            });
+
+            sizeSelect.addEventListener("change", () => {
+                document.documentElement.style.setProperty("--typing-size", sizeSelect.value);
+            });
+
+            // Lọc danh sách bài theo chủ đề
+            function getFilteredArticles() {
                 const cat = categorySelect.value;
-                let pool = cat === "all"
-                    ? TEXT_LIBRARY
-                    : TEXT_LIBRARY.filter(t => t.category === cat);
-
-                if (pool.length === 0) pool = TEXT_LIBRARY;
-                if (pool.length > 1 && excludeId) {
-                    pool = pool.filter(t => t.id !== excludeId);
-                }
-                return pool[Math.floor(Math.random() * pool.length)];
+                if (cat === "all") return ARTICLES;
+                return ARTICLES.filter((a) => a.category === cat);
             }
 
+            function populateArticleSelect(selectedId) {
+                const list = getFilteredArticles();
+                articleSelect.innerHTML = "";
+                list.forEach((item) => {
+                    const opt = document.createElement("option");
+                    opt.value = item.id;
+                    opt.textContent = item.title;
+                    if (item.id === selectedId) opt.selected = true;
+                    articleSelect.appendChild(opt);
+                });
+            }
+
+            function pickNextArticle(excludeId) {
+                const list = getFilteredArticles();
+                if (list.length <= 1) return list[0];
+                const idx = list.findIndex((a) => a.id === excludeId);
+                return list[(idx + 1) % list.length];
+            }
+
+            // Nạp văn bản mới
             function loadText(textObj) {
                 currentTextObj = textObj;
-                const clean = normalizeText(textObj.content);
-                words = clean.split(" ").filter(Boolean);
-                wordStatuses = new Array(words.length).fill("pending");
+                words = textObj.content.trim().split(/\s+/).filter(Boolean);
+                wordStatuses = new Array(words.length).fill(null);
 
-                textCategoryBadge.textContent = textObj.categoryName;
-                textTitle.textContent = textObj.title;
-                wordCountInfo.textContent = `${words.length} từ`;
+                articleTitle.textContent = textObj.title;
+                articleCategory.textContent = textObj.category;
 
                 renderWords();
                 resetPractice();
@@ -1201,17 +1162,54 @@
             function renderWords() {
                 typingDisplay.innerHTML = "";
                 const fragment = document.createDocumentFragment();
-                words.forEach((word, index) => {
+                words.forEach((w, idx) => {
                     const span = document.createElement("span");
-                    span.className = "word" + (index === 0 ? " current" : "");
-                    span.textContent = word;
-                    span.dataset.index = index;
+                    span.className = "word" + (idx === 0 ? " current" : "");
+                    span.textContent = w;
                     fragment.appendChild(span);
                 });
                 typingDisplay.appendChild(fragment);
                 typingDisplay.scrollTop = 0;
             }
 
+            // Reset trạng thái luyện tập
+            function resetPractice() {
+                clearInterval(timerInterval);
+                timerInterval = null;
+
+                isComposing = false;
+                isStarted = false;
+                isPaused = false;
+                isFinished = false;
+
+                currentWordIndex = 0;
+                wordStatuses.fill(null);
+                elapsedSeconds = 0;
+                timeLimitSeconds = parseInt(timeModeSelect.value, 10) || 0;
+                correctCharsTotal = 0;
+                totalTypedWords = 0;
+                correctWordsCount = 0;
+                totalErrorWords = 0;
+
+                typingInput.value = "";
+                typingInput.disabled = false;
+                typingInput.readOnly = false;
+                typingInput.classList.remove("has-error");
+                imeStatus.textContent = "Trạng thái: Sẵn sàng";
+
+                btnPause.textContent = "⏸ Tạm dừng";
+                btnPause.disabled = false;
+                inlineResultPanel.classList.remove("open");
+
+                // Đưa cuộn nội bộ về đầu khi bắt đầu lại
+                typingDisplay.scrollTop = 0;
+                updateWordHighlight();
+                updateStatsUI();
+
+                typingInput.focus();
+            }
+
+            // Cập nhật highlight từ hiện tại & CHỈ cuộn nội bộ trong #typingDisplay
             function updateWordHighlight() {
                 const wordEls = typingDisplay.children;
                 for (let i = 0; i < wordEls.length; i++) {
@@ -1226,210 +1224,163 @@
                     }
                 }
 
-                // Tự động cuộn để từ hiện tại luôn nằm trong vùng nhìn thấy
+                // Khi bài đã kết thúc (isFinished = true), giữ NGUYÊN scrollTop hiện tại
+                if (isFinished) return;
+
                 const activeEl = wordEls[currentWordIndex];
-                if (activeEl) {
-                    const containerTop = typingDisplay.scrollTop;
-                    const containerBottom = containerTop + typingDisplay.clientHeight;
-                    const elTop = activeEl.offsetTop;
-                    const elBottom = elTop + activeEl.offsetHeight;
+                if (!activeEl) return;
 
-                    if (elTop < containerTop + 16 || elBottom > containerBottom - 16) {
-                        typingDisplay.scrollTop = Math.max(0, elTop - 60);
-                    }
+                const containerScrollTop = typingDisplay.scrollTop;
+                const containerHeight = typingDisplay.clientHeight;
+                const elTop = activeEl.offsetTop;
+                const elBottom = elTop + activeEl.offsetHeight;
+
+                // Chỉ cuộn nội bộ khi dòng đang gõ gần sát mép dưới hoặc nằm trên mép trên
+                if (elBottom > containerScrollTop + containerHeight - 52) {
+                    typingDisplay.scrollTop = Math.max(0, elTop - Math.floor(containerHeight * 0.35));
+                } else if (elTop < containerScrollTop + 12) {
+                    typingDisplay.scrollTop = Math.max(0, elTop - 20);
                 }
             }
 
-            // =========================================================================
-            // 6. LOGIC ĐO THỜI GIAN & CHỈ SỐ
-            // =========================================================================
-            function resetPractice() {
-                clearInterval(timerInterval);
-                timerInterval = null;
-                isStarted = false;
-                isFinished = false;
-                isComposing = false;
-                startTime = null;
-                elapsedSeconds = 0;
-                currentWordIndex = 0;
-                totalCorrectChars = 0;
-                totalTypedWords = 0;
-                totalErrorWords = 0;
-
-                timeMode = timeModeSelect.value;
-                wordStatuses.fill("pending");
-
-                typingInput.value = "";
-                typingInput.disabled = false;
-                typingInput.classList.remove("has-error");
-                imeStatus.textContent = "Trạng thái: Sẵn sàng";
-
-                if (timeMode === "up") {
-                    statTimeLabel.textContent = "Thời gian trôi qua";
-                    statTime.textContent = "00:00";
-                } else {
-                    statTimeLabel.textContent = "Thời gian còn lại";
-                    statTime.textContent = formatTime(Number(timeMode));
-                }
-
-                statWpm.textContent = "0";
-                statCpm.textContent = "0";
-                statAccuracy.textContent = "100%";
-                statErrors.textContent = "0";
-                statProgress.textContent = `0 / ${words.length}`;
-                progressBar.style.width = "0%";
-
-                updateWordHighlight();
-                typingInput.focus();
-            }
-
-            function startTimer() {
-                if (isStarted || isFinished) return;
-                isStarted = true;
-                startTime = Date.now();
-                imeStatus.textContent = "Trạng thái: Đang tính giờ...";
-
-                timerInterval = setInterval(() => {
-                    elapsedSeconds = Math.floor((Date.now() - startTime) / 1000);
-
-                    if (timeMode === "up") {
-                        statTime.textContent = formatTime(elapsedSeconds);
-                    } else {
-                        const limit = Number(timeMode);
-                        const remaining = limit - elapsedSeconds;
-                        statTime.textContent = formatTime(remaining);
-                        if (remaining <= 0) {
-                            finishPractice();
-                            return;
-                        }
-                    }
-
-                    updateStats();
-                }, 500);
-            }
-
-            function updateStats() {
-                const minutes = Math.max((Date.now() - (startTime || Date.now())) / 60000, 1 / 60);
-
-                // WPM dựa trên số từ gõ đúng (hoặc chuẩn 5 ký tự = 1 từ)
-                const correctWordsCount = totalTypedWords - totalErrorWords;
-                const wpm = isStarted ? Math.round(Math.max(0, correctWordsCount) / minutes) : 0;
-                const cpm = isStarted ? Math.round(totalCorrectChars / minutes) : 0;
+            // Tính toán & cập nhật thống kê thời gian thực
+            function getCurrentMetrics() {
+                const activeSeconds = Math.max(1, elapsedSeconds);
+                const minutes = activeSeconds / 60;
+                const wpm = isStarted ? Math.round(correctWordsCount / minutes) : 0;
+                const cpm = isStarted ? Math.round(correctCharsTotal / minutes) : 0;
                 const accuracy = totalTypedWords > 0
                     ? Math.round((correctWordsCount / totalTypedWords) * 100)
                     : 100;
+                const progress = words.length > 0
+                    ? Math.min(100, Math.round((currentWordIndex / words.length) * 100))
+                    : 0;
+                return { wpm, cpm, accuracy, progress };
+            }
 
+            function updateStatsUI() {
+                if (timeLimitSeconds > 0) {
+                    statTimeLabel.textContent = "Thời gian còn lại";
+                    statTime.textContent = formatTime(Math.max(0, timeLimitSeconds - elapsedSeconds));
+                } else {
+                    statTimeLabel.textContent = "Thời gian";
+                    statTime.textContent = formatTime(elapsedSeconds);
+                }
+
+                const { wpm, cpm, accuracy, progress } = getCurrentMetrics();
                 statWpm.textContent = String(wpm);
                 statCpm.textContent = String(cpm);
                 statAccuracy.textContent = `${accuracy}%`;
                 statErrors.textContent = String(totalErrorWords);
-                statProgress.textContent = `${currentWordIndex} / ${words.length}`;
-
-                const pct = words.length > 0 ? Math.min(100, Math.round((currentWordIndex / words.length) * 100)) : 0;
-                progressBar.style.width = `${pct}%`;
-
-                return { wpm, cpm, accuracy, correctWordsCount };
+                statProgress.textContent = `${progress}%`;
+                progressFill.style.width = `${progress}%`;
+                wordCounterText.textContent = `${Math.min(currentWordIndex, words.length)} / ${words.length} từ`;
             }
 
-            function finishPractice() {
-                if (isFinished) return;
-                isFinished = true;
-                clearInterval(timerInterval);
-                typingInput.disabled = true;
-                typingInput.classList.remove("has-error");
-                imeStatus.textContent = "Trạng thái: Đã hoàn thành";
+            function startTimer() {
+                if (timerInterval) return;
+                timerInterval = setInterval(() => {
+                    if (isPaused || isFinished) return;
+                    elapsedSeconds += 1;
+                    updateStatsUI();
 
-                const finalDuration = timeMode === "up"
-                    ? Math.max(1, elapsedSeconds)
-                    : Math.min(Number(timeMode), Math.max(1, elapsedSeconds));
-
-                const minutes = Math.max(finalDuration / 60, 1 / 60);
-                const correctWordsCount = Math.max(0, totalTypedWords - totalErrorWords);
-                const finalWpm = Math.round(correctWordsCount / minutes);
-                const finalCpm = Math.round(totalCorrectChars / minutes);
-                const finalAccuracy = totalTypedWords > 0
-                    ? Math.round((correctWordsCount / totalTypedWords) * 100)
-                    : 100;
-
-                // Cập nhật UI lần cuối
-                statWpm.textContent = String(finalWpm);
-                statCpm.textContent = String(finalCpm);
-                statAccuracy.textContent = `${finalAccuracy}%`;
-                statProgress.textContent = `${currentWordIndex} / ${words.length}`;
-                progressBar.style.width = `${words.length > 0 ? Math.round((currentWordIndex / words.length) * 100) : 0}%`;
-
-                // Hiển thị hộp thoại tổng kết
-                resWpm.textContent = String(finalWpm);
-                resCpm.textContent = String(finalCpm);
-                resAccuracy.textContent = `${finalAccuracy}%`;
-                resTime.textContent = formatTime(finalDuration);
-                resDetail.textContent = `Bạn đã gõ ${totalTypedWords} từ (${correctWordsCount} từ đúng, ${totalErrorWords} từ sai) trong bài "${currentTextObj.title}".`;
-                resultModal.classList.add("open");
-
-                // Lưu lịch sử nếu có gõ ít nhất 1 từ
-                if (totalTypedWords > 0) {
-                    saveHistoryItem({
-                        date: new Date().toLocaleString("vi-VN"),
-                        title: currentTextObj.title,
-                        wpm: finalWpm,
-                        cpm: finalCpm,
-                        accuracy: finalAccuracy,
-                        duration: formatTime(finalDuration),
-                        errors: totalErrorWords
-                    });
-                    showToast("Đã lưu kết quả vào lịch sử luyện tập!");
-                }
+                    if (timeLimitSeconds > 0 && elapsedSeconds >= timeLimitSeconds) {
+                        finishPractice("Hết giờ");
+                    }
+                }, 1000);
             }
 
-            // =========================================================================
-            // 7. XỬ LÝ GÕ PHÍM & TỐI ƯU BỘ GÕ TIẾNG VIỆT (IME COMPOSITION)
-            // =========================================================================
-            function checkCurrentWordPreview() {
-                if (isComposing || isFinished) return;
-                const typed = typingInput.value;
-                const target = words[currentWordIndex] || "";
+            // Kiểm tra từ đang gõ dở (chỉ khi không trong quá trình ghép dấu IME)
+            function checkLiveInput() {
+                if (isComposing || isFinished || currentWordIndex >= words.length) return;
+                const targetWord = words[currentWordIndex];
+                const val = typingInput.value;
 
-                if (!typed) {
+                if (val.length === 0) {
                     typingInput.classList.remove("has-error");
                     return;
                 }
 
-                // Kiểm tra tiền tố khi đang gõ (so sánh trực tiếp chuỗi Unicode)
-                const isPrefixMatch = target.startsWith(typed.trimStart());
-                if (isPrefixMatch) {
+                if (targetWord.startsWith(val)) {
                     typingInput.classList.remove("has-error");
                 } else {
                     typingInput.classList.add("has-error");
                 }
             }
 
-            function processSubmittedWord(rawWord) {
-                const typedWord = rawWord.trim();
-                if (!typedWord) return;
-
-                const targetWord = words[currentWordIndex];
-                totalTypedWords++;
-
-                if (typedWord === targetWord) {
-                    wordStatuses[currentWordIndex] = "correct";
-                    totalCorrectChars += targetWord.length + 1; // tính cả khoảng trắng
-                } else {
-                    wordStatuses[currentWordIndex] = "incorrect";
-                    totalErrorWords++;
+            // Chốt một từ khi nhấn phím Cách (Space)
+            function commitCurrentWord(rawValue) {
+                const typed = rawValue.trim();
+                if (!typed || currentWordIndex >= words.length) {
+                    typingInput.value = "";
+                    typingInput.classList.remove("has-error");
+                    return;
                 }
 
-                currentWordIndex++;
+                const target = words[currentWordIndex];
+                totalTypedWords += 1;
+
+                if (typed === target) {
+                    wordStatuses[currentWordIndex] = "correct";
+                    correctWordsCount += 1;
+                    correctCharsTotal += target.length + 1;
+                } else {
+                    wordStatuses[currentWordIndex] = "incorrect";
+                    totalErrorWords += 1;
+                }
+
+                currentWordIndex += 1;
                 typingInput.value = "";
                 typingInput.classList.remove("has-error");
-                updateWordHighlight();
-                updateStats();
 
-                // Nếu đã gõ hết toàn bộ đoạn văn thì hoàn thành
                 if (currentWordIndex >= words.length) {
-                    finishPractice();
+                    finishPractice("Hoàn thành toàn bộ văn bản");
+                } else {
+                    updateWordHighlight();
+                    updateStatsUI();
                 }
             }
 
+            // Hoàn thành bài luyện gõ
+            function finishPractice(reasonText) {
+                if (isFinished) return;
+                isFinished = true;
+                clearInterval(timerInterval);
+                timerInterval = null;
+
+                typingInput.readOnly = true;
+                typingInput.classList.remove("has-error");
+                btnPause.disabled = true;
+                imeStatus.textContent = "Trạng thái: Đã hoàn thành";
+
+                // Cập nhật màu sắc các từ nhưng KHÔNG thay đổi scrollTop
+                updateWordHighlight();
+                updateStatsUI();
+
+                const finalDuration = Math.max(1, elapsedSeconds);
+                const { wpm, cpm, accuracy } = getCurrentMetrics();
+
+                resWpm.textContent = String(wpm);
+                resCpm.textContent = String(cpm);
+                resAccuracy.textContent = `${accuracy}%`;
+                resTime.textContent = formatTime(finalDuration);
+                resDetail.textContent = `${reasonText} • Bạn đã gõ ${totalTypedWords} từ (${correctWordsCount} từ đúng, ${totalErrorWords} từ sai) trong bài "${currentTextObj.title}".`;
+
+                inlineResultPanel.classList.add("open");
+
+                saveHistoryRecord({
+                    timestamp: new Date().toLocaleString("vi-VN"),
+                    title: currentTextObj.title,
+                    category: currentTextObj.category,
+                    wpm,
+                    cpm,
+                    accuracy,
+                    errors: totalErrorWords,
+                    duration: formatTime(finalDuration)
+                });
+            }
+
+            // Xử lý sự kiện IME tiếng Việt (Telex / VNI)
             typingInput.addEventListener("compositionstart", () => {
                 isComposing = true;
                 imeStatus.textContent = "Trạng thái: Đang ghép dấu tiếng Việt...";
@@ -1437,153 +1388,95 @@
 
             typingInput.addEventListener("compositionend", () => {
                 isComposing = false;
-                imeStatus.textContent = isStarted ? "Trạng thái: Đang tính giờ..." : "Trạng thái: Sẵn sàng";
-                checkCurrentWordPreview();
+                imeStatus.textContent = isPaused ? "Trạng thái: Đang tạm dừng" : "Trạng thái: Đang gõ";
+                if (!isFinished && !isPaused) {
+                    const val = typingInput.value;
+                    if (val.endsWith(" ")) {
+                        commitCurrentWord(val);
+                    } else {
+                        checkLiveInput();
+                    }
+                }
             });
 
             typingInput.addEventListener("input", () => {
-                if (isFinished) return;
+                if (isFinished || isPaused) {
+                    typingInput.value = "";
+                    return;
+                }
+
                 if (!isStarted && typingInput.value.length > 0) {
+                    isStarted = true;
+                    imeStatus.textContent = "Trạng thái: Đang gõ";
                     startTimer();
                 }
 
-                // Không ngắt từ khi IME đang ghép dấu
                 if (isComposing) return;
 
                 const val = typingInput.value;
-
-                // Nếu người dùng gõ dấu cách (hoặc kết thúc từ)
-                if (val.endsWith(" ")) {
-                    const trimmed = val.trim();
-                    if (trimmed.length > 0) {
-                        processSubmittedWord(trimmed);
-                    } else {
-                        typingInput.value = "";
+                if (val.includes(" ")) {
+                    const parts = val.split(/\s+/);
+                    for (let i = 0; i < parts.length; i++) {
+                        const part = parts[i];
+                        const isLastWithoutSpace = i === parts.length - 1 && !val.endsWith(" ");
+                        if (isLastWithoutSpace) {
+                            typingInput.value = part;
+                            checkLiveInput();
+                        } else if (part.length > 0) {
+                            commitCurrentWord(part);
+                        }
+                        if (isFinished) break;
                     }
-                    return;
-                }
-
-                checkCurrentWordPreview();
-            });
-
-            typingInput.addEventListener("keydown", (e) => {
-                if (e.key === "Enter" && !isComposing && !isFinished) {
-                    const trimmed = typingInput.value.trim();
-                    if (trimmed.length > 0) {
-                        e.preventDefault();
-                        processSubmittedWord(trimmed);
-                    }
+                } else {
+                    checkLiveInput();
                 }
             });
 
-            // =========================================================================
-            // 8. LƯU TRỮ LỊCH SỬ BẰNG LOCALSTORAGE
-            // =========================================================================
-            function getHistory() {
-                try {
-                    const raw = localStorage.getItem(HISTORY_KEY);
-                    return raw ? JSON.parse(raw) : [];
-                } catch (err) {
-                    return [];
+            // Nút điều khiển
+            btnRestart.addEventListener("click", resetPractice);
+
+            btnNextArticle.addEventListener("click", () => {
+                const next = pickNextArticle(currentTextObj ? currentTextObj.id : null);
+                populateArticleSelect(next.id);
+                loadText(next);
+            });
+
+            btnPause.addEventListener("click", () => {
+                if (!isStarted || isFinished) return;
+                isPaused = !isPaused;
+                if (isPaused) {
+                    typingInput.readOnly = true;
+                    btnPause.textContent = "▶ Tiếp tục";
+                    imeStatus.textContent = "Trạng thái: Đang tạm dừng";
+                } else {
+                    typingInput.readOnly = false;
+                    btnPause.textContent = "⏸ Tạm dừng";
+                    imeStatus.textContent = "Trạng thái: Đang gõ";
+                    typingInput.focus();
                 }
-            }
+            });
 
-            function saveHistoryItem(item) {
-                const list = getHistory();
-                list.unshift(item);
-                const limited = list.slice(0, 50); // Giữ tối đa 50 lượt gần nhất
-                try {
-                    localStorage.setItem(HISTORY_KEY, JSON.stringify(limited));
-                } catch (err) {
-                    console.warn("Không thể lưu localStorage:", err);
-                }
-                renderHistory();
-            }
-
-            function renderHistory() {
-                const list = getHistory();
-                historyCount.textContent = String(list.length);
-
-                if (list.length === 0) {
-                    historyTableBody.innerHTML = `
-                        <tr>
-                            <td colspan="8" style="text-align: center; color: var(--text-muted); padding: 24px;">
-                                Chưa có lịch sử luyện tập nào. Hãy hoàn thành một bài gõ để lưu kết quả!
-                            </td>
-                        </tr>
-                    `;
-                    return;
-                }
-
-                historyTableBody.innerHTML = list.map((item, idx) => `
-                    <tr>
-                        <td>${idx + 1}</td>
-                        <td>${escapeHtml(item.date)}</td>
-                        <td><strong>${escapeHtml(item.title)}</strong></td>
-                        <td style="color: var(--primary); font-weight: 700;">${item.wpm}</td>
-                        <td>${item.cpm}</td>
-                        <td style="color: ${item.accuracy >= 95 ? 'var(--success)' : 'inherit'}; font-weight: 600;">${item.accuracy}%</td>
-                        <td>${escapeHtml(item.duration)}</td>
-                        <td style="color: ${item.errors > 0 ? 'var(--error)' : 'var(--success)'};">${item.errors}</td>
-                    </tr>
-                `).join("");
-            }
-
-            function escapeHtml(str) {
-                return String(str)
-                    .replace(/&/g, "&amp;")
-                    .replace(/</g, "&lt;")
-                    .replace(/>/g, "&gt;")
-                    .replace(/"/g, "&quot;");
-            }
-
-            // =========================================================================
-            // 9. SỰ KIỆN GIAO DIỆN & ĐIỀU KHIỂN
-            // =========================================================================
-            tabButtons.forEach(btn => {
-                btn.addEventListener("click", () => {
-                    const targetTab = btn.dataset.tab;
-                    tabButtons.forEach(b => b.classList.remove("active"));
-                    tabContents.forEach(c => c.classList.remove("active"));
-                    btn.classList.add("active");
-                    document.getElementById(`tab-${targetTab}`).classList.add("active");
-                    if (targetTab === "practice" && !isFinished) {
-                        typingInput.focus();
-                    }
-                });
+            btnResultRetry.addEventListener("click", resetPractice);
+            btnResultNext.addEventListener("click", () => {
+                const next = pickNextArticle(currentTextObj ? currentTextObj.id : null);
+                populateArticleSelect(next.id);
+                loadText(next);
             });
 
             categorySelect.addEventListener("change", () => {
-                loadText(pickRandomText());
+                const list = getFilteredArticles();
+                populateArticleSelect(list[0].id);
+                loadText(list[0]);
             });
 
-            timeModeSelect.addEventListener("change", () => {
-                resetPractice();
+            articleSelect.addEventListener("change", () => {
+                const found = ARTICLES.find((a) => a.id === articleSelect.value);
+                if (found) loadText(found);
             });
 
-            fontSelect.addEventListener("change", () => {
-                document.documentElement.style.setProperty("--typing-font", fontSelect.value);
-            });
+            timeModeSelect.addEventListener("change", resetPractice);
 
-            fontSizeSelect.addEventListener("change", () => {
-                document.documentElement.style.setProperty("--typing-size", fontSizeSelect.value);
-            });
-
-            btnReset.addEventListener("click", resetPractice);
-
-            btnChangeText.addEventListener("click", () => {
-                loadText(pickRandomText(currentTextObj ? currentTextObj.id : null));
-            });
-
-            btnFinishEarly.addEventListener("click", () => {
-                if (isStarted && !isFinished) {
-                    finishPractice();
-                } else {
-                    showToast("Bạn chưa bắt đầu gõ bài tập này.");
-                }
-            });
-
-            // Văn bản tự nhập
+            // Tự nhập văn bản riêng
             btnToggleCustom.addEventListener("click", () => {
                 customTextPanel.classList.toggle("open");
                 if (customTextPanel.classList.contains("open")) {
@@ -1593,86 +1486,90 @@
 
             btnCancelCustom.addEventListener("click", () => {
                 customTextPanel.classList.remove("open");
+                typingInput.focus();
             });
 
             btnApplyCustom.addEventListener("click", () => {
-                const raw = normalizeText(customTextarea.value);
-                if (!raw || raw.split(" ").length < 3) {
-                    showToast("Vui lòng nhập ít nhất 3 từ tiếng Việt để luyện tập.");
+                const raw = customTextarea.value.trim();
+                if (!raw) {
+                    showToast("Vui lòng dán hoặc nhập nội dung văn bản!");
                     return;
                 }
+                customTextPanel.classList.remove("open");
                 loadText({
-                    id: "custom-" + Date.now(),
-                    category: "custom",
-                    categoryName: "Văn bản tùy chỉnh",
-                    title: "Văn bản tự nhập",
+                    id: "custom",
+                    category: "Văn bản tự nhập",
+                    title: "Đoạn văn bản tùy chỉnh của bạn",
                     content: raw
                 });
-                customTextPanel.classList.remove("open");
-                showToast("Đã nạp văn bản tùy chỉnh thành công!");
+                showToast("Đã nạp văn bản tùy chỉnh!");
             });
 
-            // Modal kết quả
-            btnModalRetry.addEventListener("click", () => {
-                resultModal.classList.remove("open");
-                resetPractice();
-            });
-
-            btnModalNext.addEventListener("click", () => {
-                resultModal.classList.remove("open");
-                loadText(pickRandomText(currentTextObj ? currentTextObj.id : null));
-            });
-
-            btnModalClose.addEventListener("click", () => {
-                resultModal.classList.remove("open");
-            });
-
-            resultModal.addEventListener("click", (e) => {
-                if (e.target === resultModal) {
-                    resultModal.classList.remove("open");
+            // Quản lý lịch sử bằng localStorage
+            function loadHistory() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    const parsed = raw ? JSON.parse(raw) : [];
+                    return Array.isArray(parsed) ? parsed : [];
+                } catch (e) {
+                    return [];
                 }
-            });
+            }
 
-            // Xóa lịch sử
+            function saveHistoryRecord(record) {
+                const list = loadHistory();
+                list.unshift(record);
+                if (list.length > MAX_HISTORY) {
+                    list.length = MAX_HISTORY;
+                }
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+                } catch (e) {
+                    // Bỏ qua nếu trình duyệt chặn localStorage
+                }
+                updateHistoryBadge();
+                showToast("Đã lưu kết quả vào lịch sử!");
+            }
+
+            function updateHistoryBadge() {
+                historyCount.textContent = String(loadHistory().length);
+            }
+
+            function renderHistory() {
+                const list = loadHistory();
+                historyCount.textContent = String(list.length);
+                if (list.length === 0) {
+                    historyTableBody.innerHTML = `<tr><td colspan="9" class="empty-state">Chưa có lịch sử luyện tập nào. Hãy hoàn thành một bài gõ để lưu kết quả!</td></tr>`;
+                    return;
+                }
+
+                historyTableBody.innerHTML = list.map((item, idx) => `
+                    <tr>
+                        <td>${idx + 1}</td>
+                        <td>${item.timestamp}</td>
+                        <td><strong>${item.title}</strong></td>
+                        <td><span class="badge">${item.category}</span></td>
+                        <td><strong>${item.wpm}</strong></td>
+                        <td>${item.cpm}</td>
+                        <td style="color: var(--success); font-weight:600;">${item.accuracy}%</td>
+                        <td style="color: var(--error);">${item.errors}</td>
+                        <td>${item.duration}</td>
+                    </tr>
+                `).join("");
+            }
+
             btnClearHistory.addEventListener("click", () => {
                 try {
-                    localStorage.removeItem(HISTORY_KEY);
-                } catch (err) {}
+                    localStorage.removeItem(STORAGE_KEY);
+                } catch (e) {}
                 renderHistory();
                 showToast("Đã xóa toàn bộ lịch sử luyện tập.");
             });
 
-            // Chuyển đổi giao diện Sáng / Tối
-            function applyTheme(isDark) {
-                if (isDark) {
-                    document.body.classList.add("dark-mode");
-                    themeToggle.textContent = "☀️ Sáng";
-                } else {
-                    document.body.classList.remove("dark-mode");
-                    themeToggle.textContent = "🌙 Tối";
-                }
-            }
-
-            themeToggle.addEventListener("click", () => {
-                const isDark = !document.body.classList.contains("dark-mode");
-                applyTheme(isDark);
-                try {
-                    localStorage.setItem(THEME_KEY, isDark ? "dark" : "light");
-                } catch (err) {}
-            });
-
-            // Khởi tạo ứng dụng
-            function init() {
-                try {
-                    const savedTheme = localStorage.getItem(THEME_KEY);
-                    if (savedTheme === "dark") applyTheme(true);
-                } catch (err) {}
-
-                renderHistory();
-                loadText(TEXT_LIBRARY[0]);
-            }
-
-            init();
+            // Khởi tạo ban đầu
+            populateArticleSelect(ARTICLES[0].id);
+            loadText(ARTICLES[0]);
+            updateHistoryBadge();
         })();
     </script>
 </body>
